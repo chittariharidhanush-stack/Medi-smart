@@ -1,4 +1,4 @@
-const API = window.__MEDI_API__ || 'http://localhost:4000/api';
+const API = window.__MEDI_API__ || (location.hostname === 'localhost' ? 'http://localhost:4000/api' : '/api');
 const app = document.getElementById('app');
 const savedPrefs = JSON.parse(localStorage.getItem('medi_accessibility') || '{}');
 const state = {

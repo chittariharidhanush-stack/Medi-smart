@@ -363,4 +363,8 @@ function enrichPrescription(p) { return { ...p, patient: safeUser(users.find((u)
 function enrichRecord(r) { return { ...r, patient: safeUser(users.find((u) => u.id === r.patientId)), uploadedByUser: safeUser(users.find((u) => u.id === r.uploadedBy)) }; }
 
 const server = http.createServer(handle);
-server.listen(PORT, HOST, () => console.log(`Medi Smart API running at http://${HOST}:${PORT}`));
+if (process.env.VERCEL) {
+  module.exports = handle;
+} else {
+  server.listen(PORT, HOST, () => console.log(`Medi Smart API running at http://${HOST}:${PORT}`));
+}
